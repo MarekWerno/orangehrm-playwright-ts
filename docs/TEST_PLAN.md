@@ -29,7 +29,7 @@ The workflow follows a **manual-first, automation-second** approach:
 
 ## 4. Test Case Backlog (Manual -> Automated)
 
-> **Status Key:** `Draft` (Needs manual steps) | `Ready for Automation` (Manual steps verified) | `Automated` (Implemented & passing)
+> **Status Key:** `Draft` (Needs manual steps) | `Ready` (Manual steps verified) | `Automated` (Implemented & passing)
 
 ### Traceability Matrix
 
@@ -38,6 +38,10 @@ The workflow follows a **manual-first, automation-second** approach:
 | **TC-01** | Auth | UI / Session | Admin Login & Session Persistence | `Automated` | `tests/auth.setup.ts` |
 | **TC-02** | Admin | Hybrid (UI+API) | Filter System Users Table | `Automated` | `tests/admin/user-management.spec.ts` |
 | **TC-03** | Auth | UI | Display error message when using invalid login credentials | `Automated` | `tests/auth/login.spec.ts` |
+| **TC-04** | Navigation | UI | Display **About** modal from user profile dropdown | `Automated` | `tests/navigation/nagivation.spec.ts` |
+| **TC-05** | Navigation | UI | Navigate to **Support** page from user profile dropdown | `Automated` | `tests/navigation/nagivation.spec.ts` |
+| **TC-06** | Navigation | UI | Navigate to **Change Password** page from user profile dropdown | `Automated` | `tests/navigation/nagivation.spec.ts` |
+| **TC-07** | Navigation |  |  | `Draft` | `TBD` |
 
 <!-- | **TC-03** | PIM | UI | Create & Verify New Employee Record | `Draft` | `tests/pim/employee-list.spec.ts` |
 | **TC-04** | API | API | Direct REST Endpoint Validation | `Draft` | `tests/api/orangehrm-internal-api.spec.ts` |
@@ -88,17 +92,43 @@ The workflow follows a **manual-first, automation-second** approach:
 
 ---
 
-#### TC-04: Opens dashboard directly without logging in
+#### TC-04: Display **About** modal from user profile dropdown
 * **Role:** Admin
-* **Preconditions:** Unauthenticated user on the login screen (`/web/index.php/auth/login`).
-* **Test Data:** Valid Admin username and password.
+* **Preconditions:** Authenticated as Admin (using saved session state).
+* **Test Data:** None
 * **Steps:**
   1. Navigate to `/web/index.php/auth/login`.
-  2. Enter valid Admin credentials into the Username and Password fields.
-  3. Click **Login**.
+  2. Click on user profile dropdown.
+  3. Click **About**.  
 * **Expected Result:**
-  * User is redirected to the Dashboard, and the `Dashboard` heading is visible.
-  * Authenticated browser session state is saved to `playwright/.auth/admin.json`.
+  * **About** modal is displayed.
+
+---
+
+#### TC-05: Navigate to **Support** page from user profile dropdown
+* **Role:** Admin
+* **Preconditions:** Authenticated as Admin (using saved session state).
+* **Test Data:** None
+* **Steps:**
+  1. Navigate to `/web/index.php/auth/login`.
+  2. Click on user profile dropdown.
+  3. Click **Support**.  
+* **Expected Result:**
+  * **Support** page is displayed.
+
+---
+
+#### TC-06: Navigate to **Change Password** page from user profile dropdown
+* **Role:** Admin
+* **Preconditions:** Authenticated as Admin (using saved session state).
+* **Test Data:** None
+* **Steps:**
+  1. Navigate to `/web/index.php/auth/login`.
+  2. Click on user profile dropdown.
+  3. Click **Change Password**.  
+* **Expected Result:**
+  * **Update Password** page is displayed.
+
 
 
 <!-- Create & Verify New Employee Record
