@@ -37,9 +37,11 @@ The workflow follows a **manual-first, automation-second** approach:
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **TC-01** | Auth | UI / Session | Admin Login & Session Persistence | `Automated` | `tests/auth.setup.ts` |
 | **TC-02** | Admin | Hybrid (UI+API) | Filter System Users Table | `Automated` | `tests/admin/user-management.spec.ts` |
-| **TC-03** | PIM | UI | Create & Verify New Employee Record | `Draft` | `tests/pim/employee-list.spec.ts` |
+| **TC-03** | Auth | UI | Display error message when using invalid login credentials | `Automated` | `tests/auth/login.spec.ts` |
+
+<!-- | **TC-03** | PIM | UI | Create & Verify New Employee Record | `Draft` | `tests/pim/employee-list.spec.ts` |
 | **TC-04** | API | API | Direct REST Endpoint Validation | `Draft` | `tests/api/orangehrm-internal-api.spec.ts` |
-| **TC-05** | RBAC | UI / API | ESS Role Access Restriction | `Draft` | *TBD* |
+| **TC-05** | RBAC | UI / API | ESS Role Access Restriction | `Draft` | *TBD* | -->
 
 ---
 
@@ -73,7 +75,33 @@ The workflow follows a **manual-first, automation-second** approach:
 
 ---
 
-#### TC-03: Create & Verify New Employee Record
+#### TC-03: Display error message when using invalid login credentials
+* **Role:** Admin
+* **Preconditions:** Unauthenticated user on the login screen (`/web/index.php/auth/login`).
+* **Test Data:** Valid Admin username and invalid password.
+* **Steps:**
+  1. Navigate to `/web/index.php/auth/login`.
+  2. Enter valid Admin Username and invalid Password in their respective fields.
+  3. Click **Login**.
+* **Expected Result:**
+  * Error appears on the login screen and user is not logged in.
+
+---
+
+#### TC-04: Opens dashboard directly without logging in
+* **Role:** Admin
+* **Preconditions:** Unauthenticated user on the login screen (`/web/index.php/auth/login`).
+* **Test Data:** Valid Admin username and password.
+* **Steps:**
+  1. Navigate to `/web/index.php/auth/login`.
+  2. Enter valid Admin credentials into the Username and Password fields.
+  3. Click **Login**.
+* **Expected Result:**
+  * User is redirected to the Dashboard, and the `Dashboard` heading is visible.
+  * Authenticated browser session state is saved to `playwright/.auth/admin.json`.
+
+
+<!-- Create & Verify New Employee Record
 * **Role:** Admin
 * **Preconditions:** *(e.g., Logged in as Admin; navigated to PIM > Add Employee)*
 * **Test Data:** *(e.g., First Name, Last Name with `<timestamp>`, unique Employee ID)*
@@ -106,4 +134,4 @@ The workflow follows a **manual-first, automation-second** approach:
   1. *(Log in as ESS user)*
   2. *(Attempt to access Admin menu item or navigate directly to `/web/index.php/admin/viewSystemUsers`)*
 * **Expected Result:**
-  * *(Verify Admin module is hidden from navigation and direct URL/API access is blocked)*
+  * *(Verify Admin module is hidden from navigation and direct URL/API access is blocked)* -->

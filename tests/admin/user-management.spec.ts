@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { AdminUsersPage } from '../../pages/AdminUsersPage';
 
 test.describe('Admin Module - System Users Table', () => {
-  test('Filter by Admin user and verify SQL-backed table row matches API', async ({ page }) => {
+  test('TC-02: Filter by Admin user and verify SQL-backed table row matches API', async ({ page }) => {
     const adminUsersPage = new AdminUsersPage(page);
 
     const usersApiPromise = page.waitForResponse(

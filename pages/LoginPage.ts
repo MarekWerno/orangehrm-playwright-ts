@@ -1,4 +1,4 @@
-import { Page, Locator, expect } from '@playwright/test';
+import { Page, Locator } from '@playwright/test';
 
 export class LoginPage {
   readonly page: Page;
@@ -20,7 +20,6 @@ export class LoginPage {
   async login(username: string, password: string) {
     await this.usernameInput.fill(username);
     await this.passwordInput.fill(password);
-    await this.loginButton.click();
-    await expect(this.page.getByRole('heading', { name: 'Dashboard' })).toBeVisible({ timeout: 10000 });
+    await this.loginButton.click();  
   }
 }
