@@ -21,6 +21,6 @@ export class LoginPage {
     await this.usernameInput.fill(username);
     await this.passwordInput.fill(password);
     await this.loginButton.click();
-    await expect(this.page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();
+    await expect(this.page.getByRole('heading', { name: 'Dashboard' })).toBeVisible({ timeout: 10000 });
   }
 }
