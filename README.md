@@ -1,6 +1,6 @@
 # OrangeHRM Playwright & TypeScript Test Suite
 
-![Playwright Tests](https://github.com/<your-username>/orangehrm-playwright-ts/actions/workflows/playwright.yml/badge.svg)
+![Playwright Tests](https://github.com/MarekWerno/orangehrm-playwright-ts/actions/workflows/playwright.yml/badge.svg)
 
 A modular end-to-end UI, API, and hybrid test automation suite built with **Playwright** and **TypeScript**, targeting the [OrangeHRM Open Source Demo](https://opensource-demo.orangehrmlive.com).
 
@@ -21,6 +21,7 @@ A modular end-to-end UI, API, and hybrid test automation suite built with **Play
 ├── tests/
 │   ├── auth.setup.ts                  # Authentication setup project
 │   ├── admin/                         # Admin module & user table specs
+│   ├── navigation/                    # General navigation tests
 │   ├── pim/                           # PIM employee management specs
 │   └── api/                           # Direct REST API specs
 ├── playwright.config.ts               # Global configuration & project dependencies
