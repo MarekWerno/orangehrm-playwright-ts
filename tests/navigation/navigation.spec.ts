@@ -1,7 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { NavigationPage } from '../../pages/NavigationPage';
 
-// 1. Scoped ONLY to this describe block: starts completely logged out
 test.describe('Navigation test cases', () => {
     test.beforeEach(async ({ page }) => {
         await page.goto('/web/index.php/dashboard/index');
