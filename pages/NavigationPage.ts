@@ -17,7 +17,23 @@ export class NavigationPage {
     this.logoutMenuItem = page.getByRole('menuitem', { name: 'Logout' });
   }
 
-  async openProfileDropdown() {
+  async selectAboutMenuItem() {
     await this.profileDropdown.click();
+    await this.aboutMenuItem.click();
+  }
+  
+  async selectSupportMenuItem() {
+    await this.profileDropdown.click();
+    await this.supportMenuItem.click();
+  }
+
+  async selectChangePasswordMenuItem() {
+    await this.profileDropdown.click();
+    await this.changePasswordMenuItem.click();
+  }
+
+    async selectLogoutMenuItem() {
+    await this.profileDropdown.click();
+    await this.logoutMenuItem.click();
   }
 }
